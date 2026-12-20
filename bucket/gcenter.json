@@ -1,0 +1,19 @@
+{
+    "version": "0.8.0",
+    "description": "Manage Gorstaks Windows applications and updates from GitHub Releases.",
+    "homepage": "https://github.com/Gorstaks/GCenter",
+    "license": "MIT",
+    "url": "https://github.com/Gorstaks/GCenter/releases/download/v0.8.0/GCenter.exe",
+    "hash": "39ea6d161cad7c834d3f6f64ef27b2a499c6ea2e93faddd743b93c5e28c81eed",
+    "bin": "GCenter.exe",
+    "shortcuts": [
+        [
+            "GCenter.exe",
+            "GCenter"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "url": "https://github.com/Gorstaks/GCenter/releases/download/v$version/GCenter.exe"
+    }
+}

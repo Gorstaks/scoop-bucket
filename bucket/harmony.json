@@ -1,0 +1,27 @@
+{
+    "version": "0.0.1",
+    "description": "Play background tones alongside other Windows audio.",
+    "homepage": "https://github.com/Gorstaks/Harmony",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Gorstaks/Harmony/releases/download/v0.0.1/Harmony.exe",
+            "hash": "3f992f70973ada5010003fdaae16fccea22274847cdaaae8e51608b7c305415c"
+        }
+    },
+    "bin": "Harmony.exe",
+    "shortcuts": [
+        [
+            "Harmony.exe",
+            "Harmony"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Gorstaks/Harmony/releases/download/v$version/Harmony.exe"
+            }
+        }
+    }
+}

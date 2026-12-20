@@ -1,0 +1,54 @@
+name: Check bucket
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  packages:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ScoopInstaller/Scoop
+          ref: fdd8f6a77e42e9650a53b0a6f033b92f263e6dc5
+          path: scoop-core
+      - uses: actions/checkout@v4
+        with:
+          repository: ScoopInstaller/Main
+          ref: 94df5aad6bdbbffc2689d7de572ad852286b1d82
+          path: main-bucket
+      - name: Verify and bundle both DriversGet files
+        shell: pwsh
+        run: |
+          $m = Get-Content bucket/driversget.json -Raw | ConvertFrom-Json
+          mkdir payload
+          foreach ($i in 0,1) {
+            $file = "payload/" + (Split-Path $m.url[$i] -Leaf)
+            Invoke-WebRequest $m.url[$i] -OutFile $file
+            if ((Get-FileHash $file).Hash -ne $m.hash[$i]) { throw $file }
+          }
+          Compress-Archive payload/* DriversGet.zip
+          Expand-Archive DriversGet.zip verified
+          foreach ($f in Get-ChildItem payload) {
+            if ((Get-FileHash $f).Hash -ne (Get-FileHash "verified/$($f.Name)").Hash) { throw $f }
+          }
+          Get-FileHash DriversGet.zip | Format-List
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DriversGet
+          path: DriversGet.zip
+      - name: Test Scoop installations without launching apps
+        shell: pwsh
+        run: |
+          $env:SCOOP = "$env:RUNNER_TEMP\scoop"
+          New-Item -ItemType Directory -Force "$env:SCOOP\apps\scoop", "$env:SCOOP\buckets"
+          Move-Item scoop-core "$env:SCOOP\apps\scoop\current"
+          Move-Item main-bucket "$env:SCOOP\buckets\main"
+          $env:PATH = "$env:SCOOP\shims;$env:PATH"
+          $failed = @()
+          foreach ($f in Get-ChildItem bucket/*.json) {
+            pwsh -File "$env:SCOOP\apps\scoop\current\bin\scoop.ps1" install $f.FullName
+            $exe = (Get-Content $f -Raw | ConvertFrom-Json).shortcuts[0][0]
+            if ($LASTEXITCODE -or !(Test-Path "$env:SCOOP\apps\$($f.BaseName)\current\$exe")) { $failed += $f.Name }
+          }
+          if ($failed) { throw "Failed packages $failed" }
