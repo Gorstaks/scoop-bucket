@@ -48,7 +48,8 @@ jobs:
           $failed = @()
           foreach ($f in Get-ChildItem bucket/*.json) {
             pwsh -File "$env:SCOOP\apps\scoop\current\bin\scoop.ps1" install $f.FullName
-            $exe = (Get-Content $f -Raw | ConvertFrom-Json).shortcuts[0][0]
+            $package = Get-Content $f -Raw | ConvertFrom-Json
+            $exe = if ($package.shortcuts) { $package.shortcuts[0][0] } else { $package.bin[0][0] }
             if ($LASTEXITCODE -or !(Test-Path "$env:SCOOP\apps\$($f.BaseName)\current\$exe")) { $failed += $f.Name }
           }
           if ($failed) { throw "Failed packages $failed" }

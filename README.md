@@ -19,6 +19,9 @@ scoop install gorstaks/gcenter
 | `gorstaks/gtalk` | [GTalk](https://github.com/Gorstaks/GTalk) |
 | `gorstaks/behavedr` | [Behavedr](https://github.com/Gorstaks/Behavedr) |
 | `gorstaks/ftts` | [Football Tactics Test Sim](https://github.com/Gorstaks/FTTS) |
+| `gorstaks/gnyida-diagnostics` | [Gnyida Diagnostics CLI](https://github.com/Gorstaks/Gnyida) |
+
+Install the standalone diagnostics tool with `scoop install gorstaks/gnyida-diagnostics`. Run `gnyida-diagnostics verify-pack DIRECTORY` to check an evidence pack. This package does not install the Gnyida service.
 
 Install FTTS with `scoop install gorstaks/ftts`. Open **Football Tactics Test Sim** from the Start menu to use it locally in your default browser.
 
