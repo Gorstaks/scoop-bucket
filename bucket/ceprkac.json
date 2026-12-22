@@ -1,12 +1,12 @@
 {
-    "version": "1.0.8",
+    "version": "1.0.9",
     "description": "Windows web browser based on Microsoft Edge WebView2.",
     "homepage": "https://github.com/Gorstaks/Ceprkac",
     "license": "Proprietary",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Gorstaks/Ceprkac/releases/download/v1.0.8/Ceprkac-1.0.8-Setup.exe",
-            "hash": "e645e2eff12b282543a1779455fda3dc54240ba77db2407ba0fe217647c664f7"
+            "url": "https://github.com/Gorstaks/Ceprkac/releases/download/v1.0.9/Ceprkac-1.0.9-Setup.exe",
+            "hash": "eeaf2e562c8a887ec154cf94d493606c6fe51d601347173dc901a580a0c15b00"
         }
     },
     "innosetup": true,

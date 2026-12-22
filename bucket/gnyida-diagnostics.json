@@ -1,12 +1,12 @@
 {
-    "version": "4.2.2",
+    "version": "4.3.0",
     "description": "Verify Gnyida evidence packs and ledgers, replay detections and inspect recovery journals.",
     "homepage": "https://github.com/Gorstaks/Gnyida",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Gorstaks/Gnyida/releases/download/v4.2.2/GnyidaDiagnostics-4.2.2.zip",
-            "hash": "8abcd8cd29a2a2875443e5f9052da5c3af45939076578c541157738f366e1026"
+            "url": "https://github.com/Gorstaks/Gnyida/releases/download/v4.3.0/GnyidaDiagnostics-4.3.0.zip",
+            "hash": "abe6154a8a788027f36a1bad80196f47dbb7dd12bc48b2f176543c24d2fdc3e2"
         }
     },
     "bin": [
