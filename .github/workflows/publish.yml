@@ -20,6 +20,7 @@ concurrency:
 env:
   VERIFY: ${{ github.event_name == 'workflow_dispatch' && !inputs.publish && 'true' || 'false' }}
   RESUME: ${{ inputs.resume_chocolatey && 'true' || 'false' }}
+  CHOCOLATEY_RETRY_AFTER: ${{ vars.CHOCOLATEY_RETRY_AFTER }}
   PYTHONUTF8: '1'
 jobs:
   plan:

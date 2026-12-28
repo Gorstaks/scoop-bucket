@@ -1,5 +1,6 @@
 """Run from the root of Gorstaks/scoop-bucket. Only trusted main may publish."""
 import base64
+from datetime import datetime, timezone
 import hashlib
 import json
 import os
@@ -102,6 +103,11 @@ def summary(line):
             print("- " + line, file=f)
 
 
+def cooling_down():
+    after = os.getenv("CHOCOLATEY_RETRY_AFTER")
+    return bool(after and datetime.now(timezone.utc) < datetime.fromisoformat(after))
+
+
 def plan():
     latest = releases()
     verify = os.getenv("VERIFY") == "true"
@@ -115,6 +121,9 @@ def plan():
             continue
         if not due:
             summary(f"{channel}: no newer release")
+            continue
+        if channel == "chocolatey" and not verify and cooling_down():
+            summary("Chocolatey pending until " + os.environ["CHOCOLATEY_RETRY_AFTER"])
             continue
         if not verify and channel != "scoop" and os.getenv(channel.upper() + "_READY") != "true":
             summary(f"{channel}: waiting for repository secret. Pending: {', '.join(due)}")
@@ -308,6 +317,8 @@ def prepare(channel):
 
 def publish(channel):
     guard()
+    if channel == "chocolatey":
+        require(not cooling_down(), "Respect Chocolatey retry interval")
     items = read(OUT / "plan.json")
     if not items:
         return
