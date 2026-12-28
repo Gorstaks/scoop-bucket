@@ -33,6 +33,31 @@ Packages use SHA-256 hashes of upstream GitHub releases. The binaries are unsign
 
 Each application retains its upstream license.
 
+## Automatic package updates
+
+[Sync release packages](https://github.com/Gorstaks/scoop-bucket/actions/workflows/publish.yml) checks the latest stable GitHub release for each tracked project at 13 and 43 minutes past each hour UTC. Runs can be delayed. Publish a higher `vX.Y.Z` release with the existing asset names and layout. If several releases land between checks, only the latest is considered. Drafts, previews and downgrades are excluded.
+
+* **Scoop** checks release hashes and runs installation tests before committing manifests to main with the built-in token. It does not launch the apps.
+* **WinGet** runs `winget validate`, updates the existing submission branch in Gorstaks/winget-pkgs or opens a new PR after a merge. A changed branch or a closed, unmerged PR needs review.
+* **Chocolatey** embeds the verified release files, packs the reviewed templates and checks the archive before uploading. GCenter stays at 0.9.3 until upstream exceeds that version.
+
+Submission does not guarantee catalog approval. Hashes check that downloaded files match GitHub's release metadata. They do not establish that a binary is safe. Review template changes when installers, switches, dependencies or licenses change.
+
+### Enable submissions
+
+In [Actions secrets](https://github.com/Gorstaks/scoop-bucket/settings/secrets/actions), add `WINGET_TOKEN` for the fork and Microsoft PRs (a classic GitHub token with public_repo access) and `CHOCOLATEY_API_KEY` from the Chocolatey publisher account. Or run the following locally with an authenticated GitHub CLI and enter each secret at its prompt.
+
+```powershell
+gh secret set WINGET_TOKEN --repo Gorstaks/scoop-bucket
+gh secret set CHOCOLATEY_API_KEY --repo Gorstaks/scoop-bucket
+```
+
+Missing keys skip the affected channel. Adding a key enables pending submissions on the next scheduled check. Use **Run workflow** on main with the defaults for a read-only check, or select **publish** to check for updates immediately.
+
+After a Chocolatey push error, check the submission status and rate limits before selecting both **publish** and **resume_chocolatey**. If an upload or PR succeeded but its tracking commit failed, reconcile the version and PR details on main before retrying. Remove `automation/chocolatey.hold` after manual reconciliation if nothing remains to retry.
+
+Only existing listings are tracked. To onboard a project, add its Scoop manifest under `bucket/`, its WinGet submission number, commit SHA and version in [winget.json](automation/winget.json), or its reviewed Chocolatey templates and last submitted version in [chocolatey.json](automation/chocolatey.json). Check asset naming in [sync.py](automation/sync.py) and run verification before enabling uploads.
+
 ## Legal disclaimer
 
 Manifests point to third-party downloads and may run installation scripts. Review the source, checksum, scripts and license for each package. Inclusion does not guarantee safety or compatibility.

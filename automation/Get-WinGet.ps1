@@ -1,8 +1,5 @@
 $ErrorActionPreference = 'Stop'
-if (Get-Command winget.exe -ErrorAction SilentlyContinue) {
-    winget --version
-    if (!$LASTEXITCODE) { exit 0 }
-}
+
 $tmp = $env:RUNNER_TEMP
 $bundle = 'Microsoft.DesktopAppInstaller_8wekyb3d8bbwe.msixbundle'
 $deps = 'DesktopAppInstaller_Dependencies.zip'

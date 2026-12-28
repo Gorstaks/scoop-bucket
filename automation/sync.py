@@ -58,7 +58,7 @@ def repo(name):
 
 def releases():
     return {name: gh(f"repos/Gorstaks/{name}/releases/latest")
-            for name in sorted({repo(n) for n in read(ROOT / "winget.json")} | {"FTTS"})}
+            for name in sorted({repo(n) for channel in CHANNELS for n in state(channel)})}
 
 
 def release_version(r):
@@ -189,8 +189,11 @@ def chocolatey(app, r):
         notes += ["Download: " + url, "SHA256: " + sha]
     (tools / (names[0] + ".ignore")).touch()
     (tools / "VERIFICATION.txt").write_text("\n".join(notes) + "\n", encoding="utf-8")
-    license_file = gh(f"repos/Gorstaks/{app}/contents/LICENSE?ref=v{v}")
-    (tools / "LICENSE.txt").write_bytes(base64.b64decode(license_file["content"]))
+    if app in ("DriversGet", "Harmony") and v == "0.0.1":
+        shutil.copyfile(ROOT / "licenses" / (app + "-0.0.1.txt"), tools / "LICENSE.txt")
+    else:
+        license_file = gh(f"repos/Gorstaks/{app}/contents/LICENSE?ref=v{v}")
+        (tools / "LICENSE.txt").write_bytes(base64.b64decode(license_file["content"]))
     subprocess.run(["choco", "pack", package + ".nuspec", "--no-progress"], cwd=folder, check=True)
     with zipfile.ZipFile(folder / f"{package}.{v}.nupkg") as z:
         for path in tools.iterdir():
