@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<package>
+<metadata>
+<id>gorstaks-gcenter</id><version>@VERSION@</version><title>GCenter (Portable)</title>
+<authors>Gorstaks</authors><owners>Gorstaks</owners>
+<projectUrl>https://github.com/Gorstaks/GCenter</projectUrl>
+<licenseUrl>https://github.com/Gorstaks/GCenter/blob/main/LICENSE</licenseUrl>
+<requireLicenseAcceptance>false</requireLicenseAcceptance>
+<summary>Manage Gorstaks Windows applications and updates from GitHub Releases.</summary>
+<description>Manage Gorstaks Windows applications and updates from GitHub Releases.
+
+The package contains the official portable Windows release. Run gcenter from a terminal to launch the graphical application. Requires .NET Framework 4.8.
+
+Keep your security software enabled and review any warnings.</description>
+<releaseNotes>https://github.com/Gorstaks/GCenter/releases/tag/v@VERSION@</releaseNotes>
+<tags>gorstaks windows portable gcenter</tags>
+<dependencies><dependency id="dotnetfx" version="4.8" /></dependencies>
+</metadata>
+<files><file src="tools\**" target="tools" /></files>
+</package>

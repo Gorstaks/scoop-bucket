@@ -1,0 +1,62 @@
+{
+    "Behavedr": {
+        "version": "0.4.5",
+        "pr": 512414,
+        "head": "61a8eae62b5e772158b9a20e4ec1b5cc3b07b2e8"
+    },
+    "Benchmark": {
+        "version": "0.0.6",
+        "pr": 512407,
+        "head": "f3b211d13b066bb7be67970c27ee508e7ea1754f"
+    },
+    "Ceprkac": {
+        "version": "1.1.3",
+        "pr": 512411,
+        "head": "dbbd88dd22f0cb627d47e5053487332b59c9d727"
+    },
+    "DriversGet": {
+        "version": "0.0.1",
+        "pr": 512418,
+        "head": "a0a63c01aa73ea085d2a2a08e37cce99b97bfc8c"
+    },
+    "GBrowser": {
+        "version": "0.6.1",
+        "pr": 512412,
+        "head": "e46c08de36196a01966837b0e89dfee40a7044b3"
+    },
+    "GCenter": {
+        "version": "0.1.7",
+        "pr": 512406,
+        "head": "b5928e27569044bb3f6b86d429cc9749aacabb1d"
+    },
+    "GIDE": {
+        "version": "1.0.0",
+        "pr": 512409,
+        "head": "fb65df27d644ef527d8ea6bd8f0b3e121c00c222"
+    },
+    "Gnyida": {
+        "version": "4.4.4",
+        "pr": 512415,
+        "head": "79c6b35977dccaef00483d3109192be36281bc97"
+    },
+    "GnyidaDiagnostics": {
+        "version": "4.4.4",
+        "pr": 513392,
+        "head": "589f981f246f85886d6e0ba40a9657877e78f453"
+    },
+    "GTalk": {
+        "version": "0.1.0",
+        "pr": 512413,
+        "head": "b0a75fd6ec1735afc3cedfdbd3ffded1669a0d79"
+    },
+    "Harmony": {
+        "version": "0.0.1",
+        "pr": 512408,
+        "head": "df34abc0968bef1a038bf171c5e7a07e56899734"
+    },
+    "Hrvatski": {
+        "version": "0.0.1",
+        "pr": 512416,
+        "head": "30ea63cc2da19b120b3c80bbcaa1381bb6700b49"
+    }
+}

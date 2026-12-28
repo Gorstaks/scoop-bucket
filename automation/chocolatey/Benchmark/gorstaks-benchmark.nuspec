@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<package>
+<metadata>
+<id>gorstaks-benchmark</id><version>@VERSION@</version><title>Benchmark (Portable)</title>
+<authors>Gorstaks</authors><owners>Gorstaks</owners>
+<projectUrl>https://github.com/Gorstaks/Benchmark</projectUrl>
+<licenseUrl>https://github.com/Gorstaks/Benchmark/blob/main/LICENSE</licenseUrl>
+<requireLicenseAcceptance>false</requireLicenseAcceptance>
+<summary>Benchmark Windows hardware and review system health and event logs.</summary>
+<description>Benchmark Windows hardware and review system health and event logs.
+
+The package contains the official portable Windows release. Run gorstak-benchmark from a terminal to launch the graphical application. Requires .NET Framework 4.8.</description>
+<releaseNotes>https://github.com/Gorstaks/Benchmark/releases/tag/v@VERSION@</releaseNotes>
+<tags>gorstaks windows portable gorstak-benchmark</tags>
+<dependencies><dependency id="dotnetfx" version="4.8" /></dependencies>
+</metadata>
+<files><file src="tools\**" target="tools" /></files>
+</package>

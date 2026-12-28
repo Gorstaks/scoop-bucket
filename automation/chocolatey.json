@@ -1,0 +1,17 @@
+{
+    "Benchmark": {
+        "version": "0.0.5"
+    },
+    "DriversGet": {
+        "version": "0.0.1"
+    },
+    "GCenter": {
+        "version": "0.9.3"
+    },
+    "Gnyida": {
+        "version": "4.4.1"
+    },
+    "Harmony": {
+        "version": "0.0.1"
+    }
+}

@@ -1,0 +1,86 @@
+name: Sync release packages
+on:
+  schedule:
+    - cron: '13,43 * * * *'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Submit newer versions (leave unchecked to verify)
+        type: boolean
+        default: false
+      resume_chocolatey:
+        description: Retry paused Chocolatey uploads after review
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: release-packages
+  cancel-in-progress: false
+env:
+  VERIFY: ${{ github.event_name == 'workflow_dispatch' && !inputs.publish && 'true' || 'false' }}
+  RESUME: ${{ inputs.resume_chocolatey && 'true' || 'false' }}
+  PYTHONUTF8: '1'
+jobs:
+  plan:
+    if: github.ref == 'refs/heads/main' && github.repository == 'Gorstaks/scoop-bucket'
+    runs-on: ubuntu-latest
+    outputs:
+      channels: ${{ steps.plan.outputs.channels }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python -B -m unittest discover -s automation
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WINGET_READY: ${{ secrets.WINGET_TOKEN != '' }}
+          CHOCOLATEY_READY: ${{ secrets.CHOCOLATEY_API_KEY != '' }}
+        run: python -B automation/sync.py plan
+  sync:
+    needs: plan
+    if: needs.plan.outputs.channels != '[]'
+    permissions:
+      contents: write
+    runs-on: windows-latest
+    timeout-minutes: 25
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        channel: ${{ fromJSON(needs.plan.outputs.channels) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+          persist-credentials: false
+      - if: matrix.channel == 'winget'
+        run: ./automation/Get-WinGet.ps1
+      - run: python -B automation/sync.py prepare ${{ matrix.channel }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: matrix.channel == 'scoop'
+        with:
+          persist-credentials: false
+          repository: ScoopInstaller/Scoop
+          ref: fdd8f6a77e42e9650a53b0a6f033b92f263e6dc5
+          path: scoop-core
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: matrix.channel == 'scoop'
+        with:
+          persist-credentials: false
+          repository: ScoopInstaller/Main
+          ref: 94df5aad6bdbbffc2689d7de572ad852286b1d82
+          path: main-bucket
+      - if: matrix.channel == 'scoop'
+        run: ./automation/Test-Scoop.ps1
+      - if: env.VERIFY == 'false'
+        run: python -B automation/sync.py publish ${{ matrix.channel }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WINGET_TOKEN: ${{ matrix.channel == 'winget' && secrets.WINGET_TOKEN || '' }}
+          CHOCOLATEY_API_KEY: ${{ matrix.channel == 'chocolatey' && secrets.CHOCOLATEY_API_KEY || '' }}
+      - run: |
+          if (Test-Path staging/failed) { throw (Get-Content staging/failed) }

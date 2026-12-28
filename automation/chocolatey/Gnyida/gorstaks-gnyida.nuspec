@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<package>
+<metadata>
+<id>gorstaks-gnyida</id><version>@VERSION@</version><title>Gnyida</title>
+<authors>Gorstaks</authors><owners>Gorstaks</owners>
+<projectUrl>https://github.com/Gorstaks/Gnyida</projectUrl>
+<licenseUrl>https://github.com/Gorstaks/Gnyida/blob/main/LICENSE</licenseUrl>
+<requireLicenseAcceptance>false</requireLicenseAcceptance>
+<summary>User-mode behavior monitoring and response for Windows. It can close programs and change security settings without asking.</summary>
+<description>Gnyida watches what programs do on a Windows PC. If behavior meets its rules for an attack, it can close the program immediately, without asking. It can also quarantine files and change Windows security settings. A mistake can close a legitimate program, lose unsaved work or break a network connection. Test it on a spare PC first.
+The package runs the official installer silently. It installs the Gnyida and GnyidaGuard services and the Gnyida Agent tray app.
+Read this before installing:
+- Gnyida blocks inbound remote-access and file-sharing ports from other computers, including SSH, RDP, SMB and WinRM, and it denies network and RDP logon for local administrator accounts. Remote management of this PC stops working after installation.
+- It changes firewall and security policies. That can affect shared folders, older applications and remote tools. On a work computer, ask the administrator first.
+- Password rotation and Script Kiddie Shield script blocking are optional and not enabled by this package. Run the installer interactively to choose them.
+- Keep your antivirus and a separate backup. Gnyida can miss attacks.
+What it can and cannot stop: https://github.com/Gorstaks/Gnyida/blob/main/docs/CAPABILITY_MATRIX.md
+Use of Gnyida is subject to the legal disclaimer: https://github.com/Gorstaks/Gnyida/blob/main/installer/assets/disclaimer.txt
+Requires 64-bit Windows 10 or 11, administrator rights and .NET Framework 4.8.</description>
+<releaseNotes>https://github.com/Gorstaks/Gnyida/releases/tag/v@VERSION@</releaseNotes>
+<tags>gorstaks windows security edr firewall gnyida admin</tags>
+<dependencies><dependency id="dotnetfx" version="4.8" /></dependencies>
+</metadata>
+<files><file src="tools\**" target="tools" /></files>
+</package>
