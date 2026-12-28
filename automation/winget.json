@@ -40,9 +40,9 @@
         "head": "f1b28de2ec341bb3c97cc1d3339eeb08c6826b92"
     },
     "GnyidaDiagnostics": {
-        "version": "4.4.4",
+        "version": "4.4.7",
         "pr": 513392,
-        "head": "589f981f246f85886d6e0ba40a9657877e78f453"
+        "head": "f939c4f81c73da4cb1de98f7d6f69c0e20d4fa39"
     },
     "GTalk": {
         "version": "0.1.0",
