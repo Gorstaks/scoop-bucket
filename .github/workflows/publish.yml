@@ -46,7 +46,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 25
     strategy:
-      max-parallel: 1
+      max-parallel: ${{ github.event_name == 'workflow_dispatch' && !inputs.publish && 3 || 1 }}
       fail-fast: false
       matrix:
         channel: ${{ fromJSON(needs.plan.outputs.channels) }}
