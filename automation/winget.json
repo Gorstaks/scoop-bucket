@@ -5,9 +5,9 @@
         "head": "61a8eae62b5e772158b9a20e4ec1b5cc3b07b2e8"
     },
     "Benchmark": {
-        "version": "0.0.6",
+        "version": "0.0.7",
         "pr": 512407,
-        "head": "f3b211d13b066bb7be67970c27ee508e7ea1754f"
+        "head": "1621b22d860fdc39550650b7f3a3656a9f662721"
     },
     "Ceprkac": {
         "version": "1.1.5",
