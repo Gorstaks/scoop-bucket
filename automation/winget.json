@@ -35,9 +35,9 @@
         "head": "cb97165fa1a24ac2d162264a01ceaf69753fbfb4"
     },
     "Gnyida": {
-        "version": "4.5.1",
+        "version": "4.5.2",
         "pr": 512415,
-        "head": "64df63aaea7b238d6b668c5fd394b8bfb7000f57"
+        "head": "7df6f24101e3896fc0088962e255af38470e96df"
     },
     "GnyidaDiagnostics": {
         "version": "4.5.1",
