@@ -4,7 +4,7 @@
         "review_hold": "0.0.5 awaits vendor review and a moderator rescan. The 0.0.6 push returned HTTP 403."
     },
     "DriversGet": {
-        "version": "0.0.1"
+        "version": "0.1.2"
     },
     "GCenter": {
         "version": "0.9.3"
