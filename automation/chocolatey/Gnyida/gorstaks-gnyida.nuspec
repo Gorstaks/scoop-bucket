@@ -9,6 +9,7 @@
 <summary>User-mode behavior monitoring and response for Windows. It can close programs and change security settings without asking.</summary>
 <description>Gnyida watches what programs do on a Windows PC. If behavior meets its rules for an attack, it can close the program immediately, without asking. It can also quarantine files and change Windows security settings. A mistake can close a legitimate program, lose unsaved work or break a network connection. Test it on a spare PC first.
 The package runs the official installer silently. It installs the Gnyida and GnyidaGuard services and the Gnyida Agent tray app.
+The installer logs to a unique file in the temporary directory. The package checks both service registrations.
 Read this before installing:
 - Gnyida blocks inbound remote-access and file-sharing ports from other computers, including SSH, RDP, SMB and WinRM, and it denies network and RDP logon for local administrator accounts. Remote management of this PC stops working after installation.
 - It changes firewall and security policies. That can affect shared folders, older applications and remote tools. On a work computer, ask the administrator first.

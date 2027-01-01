@@ -89,6 +89,9 @@ def target(channel, app, r):
 
 def changes(channel, latest, verify=False):
     for app, old in state(channel).items():
+        if channel == "chocolatey" and not verify and old.get("review_hold"):
+            summary(f"Chocolatey {app} paused: {old['review_hold']}")
+            continue
         v = target(channel, app, latest[repo(app)])
         if version(v) < version(old["version"]):
             print(f"{channel}: {app} {v} below {old['version']}, downgrade skipped")
@@ -209,6 +212,12 @@ def chocolatey(app, r):
             require(z.read("tools/" + path.name) == path.read_bytes(), "Package content mismatch")
 
 
+def installer_name(app, prior, prev, tag):
+    if app == "DriversGet" and prior == "DriversGet.zip" and version(tag) >= version("0.1.2"):
+        return "DriversGet-net48.zip"
+    return prior.replace(prev, tag)
+
+
 def winget(app, r):
     old = state("winget")[app]
     v = target("winget", app, r)
@@ -230,7 +239,15 @@ def winget(app, r):
             urls = set(re.findall(r"InstallerUrl: (\S+)", text))
             require(len(urls) == 1, "Review multi-asset manifest")
             url = urls.pop()
-            path, new_url, digest = asset(app, r, url.split("/")[-1].replace(prev, tag))
+            path, new_url, digest = asset(app, r, installer_name(app, url.split("/")[-1], prev, tag))
+            if app == "DriversGet":
+                with zipfile.ZipFile(path) as archive:
+                    require(sorted(archive.namelist()) == ["DriversGet.exe", "DriversGet.exe.config"],
+                            "Unexpected DriversGet archive members")
+                    for member in archive.namelist():
+                        _, _, sha = asset(app, r, member)
+                        require(hashlib.sha256(archive.read(member)).hexdigest() == sha,
+                                "DriversGet archive differs from release files")
             if v == prev:
                 require(url == new_url and set(re.findall(r"InstallerSha256: (\w+)", text.lower(), re.I)) == {digest},
                         "Unversioned WinGet asset change")
@@ -285,9 +302,30 @@ def submit_winget(app, old, v):
         return {"version": v, "pr": old["pr"], "head": oid}
     require(pr["merged"], "PR closed without merge, review before resubmission")
     branch = f"release-{app}-{v}"
-    parent = gh(root + "/git/ref/heads/master")["object"]["sha"]
-    gh(f"repos/{FORK}/git/refs", {"ref": "refs/heads/" + branch, "sha": parent}, write=True)
-    oid = commit(FORK, branch, parent, title, files)
+    pending = old.get("prepared")
+    if pending:
+        require(pending["version"] == v, "Prepared submission is stale")
+        oid = pending["head"]
+        require(gh(f"repos/{FORK}/git/ref/heads/{branch}")["object"]["sha"] == oid,
+                "Prepared branch changed")
+        compare = gh(f"{root}/compare/master...{oid}")
+        diff = compare["files"]
+        require(compare["ahead_by"] == 1 and sorted(p["filename"] for p in diff) == sorted(files)
+                and all(p["status"] == "added" for p in diff), "Unexpected prepared diff")
+        for path, content in files.items():
+            raw = gh(f"repos/{FORK}/contents/{path}?ref={oid}")
+            require(base64.b64decode(raw["content"]) == content, "Prepared content differs")
+        existing = gh(f"{pulls}?head=Gorstaks:{branch}&state=all")
+        if existing:
+            require(len(existing) == 1 and existing[0]["head"]["sha"] == oid
+                    and existing[0]["base"]["ref"] == "master"
+                    and (existing[0]["state"] == "open" or existing[0]["merged_at"]),
+                    "Review existing submission")
+            return {"version": v, "pr": existing[0]["number"], "head": oid}
+    else:
+        parent = gh(root + "/git/ref/heads/master")["object"]["sha"]
+        gh(f"repos/{FORK}/git/refs", {"ref": "refs/heads/" + branch, "sha": parent}, write=True)
+        oid = commit(FORK, branch, parent, title, files)
     data = {"base": "master", "head": "Gorstaks:" + branch, "title": title,
             "body": f"Updates {package} to {v}. Verified the release SHA-256 and ran winget validate."}
     created = gh(pulls, data, write=True)
@@ -341,6 +379,7 @@ def publish(channel):
                 entries[app] = submit_winget(app, entries[app], v)
                 summary(f"{app} {v} submitted to WinGet PR #{entries[app]['pr']}")
             else:
+                require(not entries[app].get("review_hold"), "Package awaiting moderator review")
                 pkg = OUT / channel / app / f"gorstaks-{app.lower()}.{v}.nupkg"
                 key = os.environ["CHOCOLATEY_API_KEY"]
                 require(key and pkg.is_file(), "Missing API key or package")

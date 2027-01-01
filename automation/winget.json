@@ -12,17 +12,21 @@
     "Ceprkac": {
         "version": "1.1.6",
         "pr": 512411,
-        "head": "80662a4c52b1d1d68caa5be9323d67bb273c944f"
+        "head": "7d56aa24b309358de2ca41c39948a04609fa7e0b"
     },
     "DriversGet": {
         "version": "0.0.1",
         "pr": 512418,
-        "head": "a0a63c01aa73ea085d2a2a08e37cce99b97bfc8c"
+        "head": "a0a63c01aa73ea085d2a2a08e37cce99b97bfc8c",
+        "prepared": {
+            "version": "0.1.2",
+            "head": "5d363b8d36274a53e8db923e7c37085dbde3a4c2"
+        }
     },
     "GBrowser": {
         "version": "0.6.1",
         "pr": 512412,
-        "head": "e46c08de36196a01966837b0e89dfee40a7044b3"
+        "head": "56c2e4f140a633347674e912c1ad8ee08fc9fcc1"
     },
     "GCenter": {
         "version": "0.1.8",
@@ -47,7 +51,7 @@
     "GTalk": {
         "version": "0.1.0",
         "pr": 512413,
-        "head": "b0a75fd6ec1735afc3cedfdbd3ffded1669a0d79"
+        "head": "e0e9d42f35cd97334c510780df67c6a49ce4f966"
     },
     "Harmony": {
         "version": "0.0.1",
