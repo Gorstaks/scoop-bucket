@@ -66,6 +66,6 @@ This project is provided as is. To the extent permitted by law, the authors and 
 
 ### Publication recovery
 
-A Chocolatey entry with `review_hold` remains available for local verification. Publishing skips it until the moderation issue is resolved and the field is removed. Verify account permissions if another upload fails.
+A Chocolatey entry with `review_hold` remains available for local verification. Publishing skips it until the moderation issue is resolved and the field is removed. Benchmark 0.0.5 needs vendor review and a moderator rescan. The attempted 0.0.7 upload returned 403. Verify account permissions if another upload fails.
 
 A WinGet entry with `prepared` points to a single existing fork commit. Before opening a pull request, the workflow checks its parent history, changed paths and contents against freshly validated manifests. Successful submission replaces the entry with the version, PR and commit. If the branch changes, review it manually.
