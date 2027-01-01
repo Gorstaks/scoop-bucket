@@ -15,13 +15,9 @@
         "head": "7d56aa24b309358de2ca41c39948a04609fa7e0b"
     },
     "DriversGet": {
-        "version": "0.0.1",
-        "pr": 512418,
-        "head": "a0a63c01aa73ea085d2a2a08e37cce99b97bfc8c",
-        "prepared": {
-            "version": "0.1.2",
-            "head": "5d363b8d36274a53e8db923e7c37085dbde3a4c2"
-        }
+        "version": "0.1.2",
+        "pr": 525143,
+        "head": "5d363b8d36274a53e8db923e7c37085dbde3a4c2"
     },
     "GBrowser": {
         "version": "0.6.1",
