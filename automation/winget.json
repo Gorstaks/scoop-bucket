@@ -25,9 +25,9 @@
         "head": "56c2e4f140a633347674e912c1ad8ee08fc9fcc1"
     },
     "GCenter": {
-        "version": "0.1.8",
-        "pr": 512406,
-        "head": "17cc90e7a1c2e4f4580dcdb83b972e9fc39ab23f"
+        "version": "0.1.9",
+        "pr": 525421,
+        "head": "55684eb85abd3c0f980402e2a975994fb48e8941"
     },
     "GIDE": {
         "version": "1.1.5",
